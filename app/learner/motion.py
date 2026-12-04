@@ -61,6 +61,15 @@ _CSS = f"""
 @keyframes bob {{ from {{ transform: translate(0, 0); }} to {{ transform: translate(var(--dx), var(--dy)); }} }}
 @keyframes flow {{ to {{ stroke-dashoffset: -52; }} }}
 @media (prefers-reduced-motion: reduce) {{ .ring, .arrow, .flow, .flow-in {{ animation: none; }} }}
+/* mini (beside the lip mirror, under the recorder): a shorter picture and a smaller caption, the same steps and controls */
+.mv.mini {{ gap: 8px; }}
+.mv.mini .stage {{ height: 245px; max-width: 100%; align-self: center; }}
+.mv.mini .pic {{ height: 100%; }}
+.mv.mini .cap {{ min-height: 0; padding: 8px 14px; border-left-width: 7px; gap: 10px; }}
+.mv.mini .txt .en {{ font-size: 19px; }} .mv.mini .txt .zh {{ font-size: 16px; margin-bottom: 0; }}
+.mv.mini .ico svg {{ width: 44px; height: 28px; }}
+.mv.mini .ctl button {{ height: 38px; min-width: 38px; }}
+.mv.mini .dot {{ width: 30px; height: 30px; }}
 """
 
 _JS = """
@@ -71,6 +80,8 @@ export default function (component) {
   const mv = $(".mv"), svg = $(".ov"), pic = $(".pic"), txt = $(".txt"), ico = $(".ico"), bar = $(".bar > div");
   const W = data.w, H = data.h, steps = data.steps;
   pic.src = data.image;
+  mv.classList.toggle("mini", !!data.mini);
+  $(".stage").style.aspectRatio = data.mini ? `${W} / ${H}` : "";
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("preserveAspectRatio", "none");
   svg.innerHTML = "";
@@ -184,13 +195,14 @@ export default function (component) {
 _component = components.component("mouth_motion", html=_HTML, css=_CSS, js=_JS)
 
 
-def mouth_motion(lesson: Lesson, key: str, start: int = 0, hold: bool = False) -> None:
-    """Show the lesson's mouth picture as a loop of its motions. `start` and `hold` (stay on that step) are for checking one step."""
+def mouth_motion(lesson: Lesson, key: str, start: int = 0, hold: bool = False, mini: bool = False) -> None:
+    """Show the lesson's mouth picture as a loop of its motions. `start` and `hold` (stay on that step) are for checking one step.
+    mini: a shorter picture and a smaller caption, for the column beside the lip mirror."""
     from PIL import Image
     width, height = Image.open(lesson.mouth_image).size
     steps = [{"caption": [list(c) for c in m.caption], "spot": list(m.spot), "shapes": list(m.shapes), "icon": m.icon} for m in lesson.motions]
     _component(key=key, data={"image": _image_uri(str(lesson.mouth_image)), "w": width, "h": height, "steps": steps, "seconds": STEP_SECONDS,
-                              "start": start, "hold": hold})
+                              "start": start, "hold": hold, "mini": mini})
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -251,6 +263,14 @@ _STEPS_CSS = f"""
 .sv.compact .checks li {{ padding: 9px; gap: 7px; }}
 .sv.compact .en, .sv.compact .zh {{ font-size: 14.5px; }}
 .sv.compact .py {{ display: none; }}
+/* mini (beside the lip mirror, under the recorder): a shorter picture, the same steps and controls, smaller */
+.sv.mini {{ gap: 8px; }}
+.sv.mini .stage {{ width: auto; height: 232px; max-width: 100%; align-self: center; }}
+.sv.mini .checks li {{ padding: 6px 8px; gap: 6px; border-radius: 12px; }}
+.sv.mini .checks svg {{ width: 18px; height: 18px; flex-basis: 18px; }}
+.sv.mini .en, .sv.mini .zh {{ font-size: 13.5px; }}
+.sv.mini .ctl button {{ height: 38px; min-width: 38px; }}
+.sv.mini .dot {{ width: 30px; height: 30px; }}
 """
 
 _STEPS_JS = """
@@ -260,6 +280,7 @@ export default function (component) {
   const imgs = [$(".a"), $(".b")], stage = $(".stage"), list = $(".checks"), dots = $(".dots"), pp = $(".pp"), spd = $(".spd"), bar = $(".bar > div");
   const steps = data.steps;
   if (data.compact) $(".sv").classList.add("compact");
+  $(".sv").classList.toggle("mini", !!data.mini);
   stage.style.aspectRatio = `${data.w} / ${data.h}`;
   steps.forEach((s) => { const i = new Image(); i.src = s.image; });          // load them all, so the change is instant
 
@@ -352,10 +373,11 @@ export default function (component) {
 _steps_component = components.component("mouth_steps", html=_STEPS_HTML, css=_STEPS_CSS, js=_STEPS_JS)
 
 
-def mouth_steps(lesson: Lesson, key: str, start: int = 0, hold: bool = False, compact: bool = False) -> None:
-    """Show the lesson's pictures one after another (they play by themselves, in a loop, and can be paused or jumped to)."""
+def mouth_steps(lesson: Lesson, key: str, start: int = 0, hold: bool = False, compact: bool = False, mini: bool = False) -> None:
+    """Show the lesson's pictures one after another (they play by themselves, in a loop, and can be paused or jumped to).
+    mini: a shorter picture and smaller controls, for the column beside the lip mirror."""
     from PIL import Image
     width, height = Image.open(lesson.steps[0].image).size
     height = lesson.steps[0].display_height or height
     steps = [{"image": _image_uri(str(s.image)), "checks": [list(c) for c in s.checks], "seconds": s.seconds, "shapes": list(s.shapes)} for s in lesson.steps]
-    _steps_component(key=key, data={"w": width, "h": height, "steps": steps, "start": start, "hold": hold, "compact": compact})
+    _steps_component(key=key, data={"w": width, "h": height, "steps": steps, "start": start, "hold": hold, "compact": compact, "mini": mini})

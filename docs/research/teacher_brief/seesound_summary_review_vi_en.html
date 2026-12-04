@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>SeeSound – Tóm tắt dự án cho giáo viên đánh giá</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  :root { --ink: #16213E; --muted: #4A5675; --blue: #2F6FE4; --soft: #EEF4FE; --line: #D5DFF0; --green: #1E9E5A; --amber: #C98A00; --red: #D9363E; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body { font-family: "Segoe UI", "Noto Sans", Arial, sans-serif; font-size: 9.5pt; line-height: 1.38; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: -.2px; }
+  h1 .see { color: var(--blue); }
+  .sub { font-size: 11pt; color: var(--muted); margin-top: 2px; }
+  .meta { font-size: 8.6pt; color: var(--muted); margin-top: 6px; }
+  header { border-bottom: 2.5px solid var(--blue); padding-bottom: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .badge { font-size: 8.4pt; font-weight: 700; color: #fff; background: var(--blue); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  section { margin: 0 0 7px; break-inside: avoid; }
+  .sec-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 11.2pt; margin-bottom: 4px; }
+  .num { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 9pt; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; }
+  .sec-title .en { color: var(--muted); font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .two > div:first-child { border-right: 1px solid var(--line); padding-right: 18px; }
+  .lang { font-size: 7.6pt; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--blue); margin-bottom: 1px; }
+  p { margin: 0 0 4px; }
+  ul, ol { margin: 0; padding-left: 16px; }
+  li { margin: 0 0 2px; }
+  .words { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 6px 0 2px; }
+  .w { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; text-align: center; padding: 4px 2px; }
+  .w b { display: block; font-size: 11pt; }
+  .w span { font-size: 9pt; color: var(--muted); }
+  .levels { display: flex; gap: 10px; margin: 3px 0 2px; flex-wrap: wrap; }
+  .lv { font-weight: 700; }
+  .ok { color: var(--green); } .almost { color: var(--amber); } .no { color: var(--red); }
+  figure { margin: 6px 0 9px; break-inside: avoid; text-align: center; }
+  figure img { width: 78%; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  figcaption { font-size: 8.2pt; color: var(--muted); margin-top: 3px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 2px 0 6px; }
+  .step { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+  .step .n { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 8.4pt; font-weight: 700; align-items: center; justify-content: center; margin-right: 4px; }
+  .step b { font-size: 9.8pt; }
+  .step p { margin: 3px 0 0; font-size: 8.8pt; }
+  .step .e { color: var(--muted); }
+  .note { border-left: 4px solid var(--amber); background: #FFF8E6; border-radius: 6px; padding: 5px 10px; font-size: 8.6pt; }
+  .page2 { break-before: page; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span class="see">See</span>Sound</h1>
+    <div class="sub">Tóm tắt dự án cho giáo viên đánh giá · Project summary for teacher reviewers</div>
+    <div class="meta">Kiet Pham, Quang Nguyen, Prof. Hui-Kai Su · National Formosa University · 25/11/2026</div>
+  </div>
+  <div class="badge">Google Meet</div>
+</header>
+
+<section>
+  <div class="sec-title"><span class="num">1</span> SeeSound là gì? <span class="en">/ What is SeeSound?</span></div>
+  <div class="two">
+    <div>
+      <div class="lang">Tiếng Việt</div>
+      <p>SeeSound là một <strong>ứng dụng web thử nghiệm</strong> giúp người học <strong>khiếm thính và nghe kém (DHH)</strong> luyện phát âm 8 phụ âm đầu từ trong tiếng Anh.</p>
+      <p>Các em khó nghe lại giọng của mình, nên ứng dụng cho các em <strong>nhìn thấy</strong> âm thanh thay vì nghe: hình khẩu hình theo từng bước, gương môi qua camera và dấu hiệu hiện ngay khi đang nói.</p>
+    </div>
+    <div>
+      <div class="lang">English</div>
+      <p>SeeSound is a <strong>prototype web app</strong> that helps <strong>deaf and hard-of-hearing (DHH)</strong> learners practise 8 word-initial English consonants.</p>
+      <p>Because the learners cannot easily hear their own voice, the app lets them <strong>see</strong> the sound instead: step-by-step mouth pictures, a camera lip mirror, and live cues while they speak.</p>
+    </div>
+  </div>
+  <div class="words">
+    <div class="w"><b>she</b><span>/ʃ/</span></div>
+    <div class="w"><b>see</b><span>/s/</span></div>
+    <div class="w"><b>fee</b><span>/f/</span></div>
+    <div class="w"><b>pea</b><span>/p/</span></div>
+    <div class="w"><b>bee</b><span>/b/</span></div>
+    <div class="w"><b>me</b><span>/m/</span></div>
+    <div class="w"><b>knee</b><span>/n/</span></div>
+    <div class="w"><b>cheat</b><span>/tʃ/</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="num">2</span> Hai ứng dụng <span class="en">/ Two apps</span></div>
+  <div class="two">
+    <div>
+      <div class="lang">Tiếng Việt</div>
+      <ul>
+        <li><strong>Ứng dụng cho học sinh:</strong> mỗi âm là một bài học, gồm hình khẩu hình theo bước, nút thu âm và gương môi (tùy chọn). Sau mỗi lần đọc, ứng dụng cho một trong ba mức kèm 1–3 sao:
+          <div class="levels"><span class="lv ok">◯ Đúng</span><span class="lv almost">△ Gần đúng</span><span class="lv no">✕ Chưa đúng</span></div>
+          Chữ trên màn hình bằng tiếng Anh và tiếng Trung phồn thể.</li>
+        <li><strong>Ứng dụng cho giáo viên và nhóm nghiên cứu:</strong> nghe lại bản ghi, xem phổ âm (spectrogram), các số đo và lý do chấm.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="lang">English</div>
+      <ul>
+        <li><strong>Learner app:</strong> one lesson per sound, with step-by-step mouth pictures, a record button and an optional lip mirror. After each try the app gives one of three levels and 1–3 stars:
+          <div class="levels"><span class="lv ok">◯ Correct</span><span class="lv almost">△ Almost</span><span class="lv no">✕ Not yet</span></div>
+          On-screen text is in English and Traditional Chinese.</li>
+        <li><strong>Teacher / researcher app:</strong> replay recordings and see the spectrogram, the measures and why a verdict was given.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<figure>
+  <img src="../../../papers/ieee_long/v1/figs/fig_learner_flow.png" alt="Screens of the learner app">
+  <figcaption>(a) Trang chủ · Home &nbsp; (b) Kiểm tra âm thanh · Sound Check &nbsp; (c) Bài học "she" · Lesson &nbsp; (d) Kết quả · Result. Hồ sơ thử nghiệm "Demo", không phải học sinh thật · Test profile "Demo", not a real child.</figcaption>
+</figure>
+
+<section class="page2">
+  <div class="sec-title"><span class="num">3</span> Buổi đánh giá <span class="en">/ The review session</span></div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Google Meet</b>
+      <p>Thầy cô vào Google Meet với Kiet Pham (mỗi thầy cô một buổi).</p>
+      <p class="e">You join a Google Meet with Kiet Pham (one session per teacher).</p></div>
+    <div class="step"><span class="n">2</span><b>Giới thiệu · Demo</b>
+      <p>Kiet giới thiệu ngắn cách dùng ứng dụng.</p>
+      <p class="e">Kiet gives a short demonstration of the app.</p></div>
+    <div class="step"><span class="n">3</span><b>Dùng thử · Try it</b>
+      <p>Thầy cô tự dùng thử prototype với 8 từ, rồi cho nhận xét.</p>
+      <p class="e">You try the prototype with the 8 words yourself, then give your views.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="num">4</span> Chúng tôi muốn hỏi ý kiến thầy cô về <span class="en">/ What we would like your views on</span></div>
+  <div class="two">
+    <div>
+      <div class="lang">Tiếng Việt</div>
+      <ol>
+        <li><strong>Mức độ phù hợp:</strong> ứng dụng phù hợp đến đâu trong việc dạy tiếng Anh cho người khiếm thính?</li>
+        <li><strong>Hình khẩu hình, các bước môi và gợi ý:</strong> có đúng và dễ hiểu không?</li>
+        <li><strong>Kết quả ba mức</strong> (Đúng / Gần đúng / Chưa đúng) và <strong>các hình hiện khi đang nói</strong>: có rõ ràng không?</li>
+        <li><strong>Số đo và gợi ý</strong> có hữu ích cho giáo viên không?</li>
+        <li><strong>Thứ tự các bài học</strong> có hợp lý không?</li>
+        <li><strong>Góp ý tự do:</strong> điều gì nên giữ, nên sửa, hoặc còn thiếu?</li>
+      </ol>
+    </div>
+    <div>
+      <div class="lang">English</div>
+      <ol>
+        <li><strong>Suitability:</strong> how suitable is the app for teaching English to deaf and hard-of-hearing learners?</li>
+        <li><strong>Mouth pictures, lip steps and tips:</strong> are they accurate and easy to understand?</li>
+        <li><strong>The three-level result</strong> (Correct / Almost / Not yet) and <strong>the live displays</strong>: are they clear?</li>
+        <li><strong>Measures and tips:</strong> are they useful for teachers?</li>
+        <li><strong>Lesson order:</strong> does it make sense?</li>
+        <li><strong>Open comments:</strong> what should be kept, changed, or added?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="num">5</span> Những điều nên biết trước <span class="en">/ Good to know beforehand</span></div>
+  <div class="two">
+    <div>
+      <div class="lang">Tiếng Việt</div>
+      <ul>
+        <li>Đây là <strong>nguyên mẫu</strong>. <strong>Chưa có học sinh khiếm thính nào dùng</strong>, và hiệu quả học tập chưa được đo.</li>
+        <li>Các ngưỡng chấm chủ yếu được đặt dựa trên giọng <strong>một người lớn</strong>, nên ứng dụng có thể chấm sai.</li>
+        <li>Camera chỉ thấy <strong>môi</strong>; nó không thấy lưỡi, luồng hơi hay việc rung dây thanh.</li>
+        <li>Thứ tự bài và số sao là quy tắc của ứng dụng, chưa phải thứ tự đã được kiểm chứng.</li>
+        <li>Chữ tiếng Trung chưa được giáo viên bản ngữ xem lại.</li>
+        <li>Mặc định, ứng dụng học sinh <strong>không lưu giọng nói</strong>; chỉ khi phụ huynh đồng ý và công tắc lưu được bật, ứng dụng mới giữ lần đọc gần nhất của mỗi từ để giáo viên xem lại. Hình từ camera <strong>không được lưu hay gửi đi</strong>, và gương môi chỉ chạy khi được bật.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="lang">English</div>
+      <ul>
+        <li>This is a <strong>prototype</strong>. <strong>No DHH learner has used it yet</strong>, and learning effects have not been measured.</li>
+        <li>The scoring thresholds were set mainly on <strong>one adult voice</strong>, so the app can be wrong.</li>
+        <li>The camera sees only the <strong>lips</strong>; it does not see the tongue, the airflow or voicing.</li>
+        <li>The lesson order and the stars are app rules, not a validated sequence.</li>
+        <li>The Chinese texts have not yet been reviewed by a native-speaking educator.</li>
+        <li>By default the learner app <strong>does not keep the voice</strong>; only with the parents' agreement and saving switched on does it keep the latest try of each word for the teacher. The camera picture is <strong>not stored or sent</strong>, and the lip mirror runs only when switched on.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-title"><span class="num">6</span> Đã biết gì về độ chính xác <span class="en">/ What we know about accuracy</span></div>
+  <div class="two">
+    <div>
+      <div class="lang">Tiếng Việt</div>
+      <p>Trên dữ liệu người học có người chấm (L2-ARCTIC), cách chấm /s/ và /ʃ/ hiện tại giảm việc đánh nhầm "chưa đúng" khi người học đọc đúng, từ <strong>45% và 43%</strong> xuống <strong>8% và 3%</strong>, mà vẫn phát hiện <strong>100% và 88%</strong> lỗi thay âm đã được đánh dấu. Cách chấm cho pea, bee, me, knee và cheat chưa được so với người chấm độc lập.</p>
+    </div>
+    <div>
+      <div class="lang">English</div>
+      <p>On annotated learner speech (L2-ARCTIC), the current /s/ and /ʃ/ scoring reduced wrong "not yet" marks on correct productions from <strong>45% and 43%</strong> to <strong>8% and 3%</strong>, while still catching <strong>100% and 88%</strong> of annotated substitutions. The scoring for pea, bee, me, knee and cheat has not yet been compared with independent raters.</p>
+    </div>
+  </div>
+</section>
+
+<div class="note">
+  <strong>Cảm ơn thầy cô</strong> đã dành thời gian. Ý kiến của thầy cô giúp chúng tôi sửa ứng dụng trước khi thử với học sinh.<br>
+  <strong>Thank you</strong> for your time. Your views will help us improve the app before it is tried with learners.
+</div>
+
+</body>
+</html>

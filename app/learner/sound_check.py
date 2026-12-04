@@ -340,6 +340,33 @@ def _delete_controls(name: str) -> None:
         st.button("🗑️ Delete child 刪除學生", key="sc_del_ask", width="stretch", on_click=lambda: st.session_state.update(sc_confirm_del=name))
 
 
+def _restart_play(name: str) -> None:
+    """Play again from the very beginning: this child's stars are cleared (the voice numbers, the room and boy/girl stay)."""
+    reclog.log_soundcheck(name, "progress-reset", load_voice(name), load_room(name))      # numbers only; the stars that were cleared are not kept
+    stars.forget(name)
+    for k in list(st.session_state):                      # no result of an earlier try stays on a lesson page
+        if k.startswith("mic_") or k in ("stars_logged", "celebrate", "sc_confirm_restart"):
+            st.session_state.pop(k, None)
+    remember_profile(name)
+    st.session_state["sc_restarted"] = name
+
+
+def _restart_controls(name: str) -> None:
+    """The button that starts this child over from the first sound, after a yes."""
+    if st.session_state.get("sc_confirm_restart") == name:
+        have = stars.total(name)
+        st.html(f'<div class="sc-state ok"><span class="f">🔄</span><span>Start “{escape(name)}” over from the first sound?'
+                f'<span class="zh">要讓這位學生從第一個聲音重新開始嗎？{have} 顆星星會被清除；聲音檢查的數據會保留。</span></span></div>')
+        a, b = st.columns(2)
+        a.button("Yes, start over 是，重新開始", key="sc_restart_yes", type="primary", width="stretch", on_click=_restart_play, args=(name,))
+        b.button("No, keep the stars 否，保留星星", key="sc_restart_no", width="stretch", on_click=lambda: st.session_state.pop("sc_confirm_restart", None))
+    else:
+        st.button("🔄 Play again from the start 從頭開始玩", key="sc_restart_ask", width="stretch", on_click=lambda: st.session_state.update(sc_confirm_restart=name))
+    if st.session_state.get("sc_restarted") == name:
+        from .lessons import LESSONS, ORDER
+        st.success(f"Ready: every sound starts again from {LESSONS[ORDER[0]].label} · 已重新開始，從第一個聲音開始")
+
+
 def _gender_control(name: str) -> None:
     """Boy or girl, for a saved child (the face on the home page); it can be changed at any time."""
     key = f"sc_gender_{name}"
@@ -358,6 +385,7 @@ def _view(name: str | None) -> None:
         st.html(f'<div class="sc-h1">{escape(name)}<span class="zh">還沒有錄音</span></div>'
                 '<div class="sc-p">No recordings yet. <span class="zh">尚未錄音。</span></div>')
         st.button("Record 開始錄製", key="sc_record_new", type="primary", on_click=_start_draft, args=(name,))
+        _restart_controls(name)
         _delete_controls(name)
         return
     tokens = data["takes"]
@@ -378,6 +406,7 @@ def _view(name: str | None) -> None:
             b.button("No, keep it 否，保留", key="sc_no", width="stretch", on_click=lambda: st.session_state.pop("sc_confirm", None))
         else:
             st.button("Record again 再錄一次", key="sc_again_ask", width="stretch", on_click=lambda: st.session_state.update(sc_confirm=name))
+        _restart_controls(name)
         _delete_controls(name)
     with right:
         _details(tokens, noise)
@@ -395,7 +424,9 @@ def render() -> None:
             selected = _profile_picker()
         st.button("Skip for now 先跳過", key="sc_skip", on_click=leave)
     if not draft:
-        for k in ("sc_confirm", "sc_confirm_del"):      # a question belongs to the child it was asked about
+        if st.session_state.get("sc_restarted") not in (None, selected):
+            st.session_state.pop("sc_restarted", None)
+        for k in ("sc_confirm", "sc_confirm_del", "sc_confirm_restart"):      # a question belongs to the child it was asked about
             if st.session_state.get(k) not in (None, selected):
                 st.session_state.pop(k, None)
         _view(selected)

@@ -131,6 +131,18 @@ _CSS = f"""
 .t3 {{ font-size: 15px; color: #3A4664; text-align: center; }}
 .t3 span {{ font-family: 'Noto Sans TC', sans-serif; }}
 kbd {{ font-family: inherit; font-size: 12px; font-weight: 800; border: 1.5px solid #3A4664; border-radius: 6px; padding: 1px 6px; }}
+/* compact (beside the lip mirror, with the mouth guide under it): the button beside the live picture, short words, no fixed height */
+.panel.compact {{ min-height: 0; height: auto; padding: 14px 16px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }}
+.compact .ring, .compact.has-spec .ring {{ width: 124px; height: 124px; }}
+.compact .mic, .compact.has-spec .mic {{ width: 104px; height: 104px; }}
+.compact .mic svg, .compact.has-spec .mic svg {{ width: 48px; height: 48px; }}
+.compact .spec {{ max-width: 230px; flex: 1 1 200px; }}
+.compact .prog, .compact .guide, .compact .gs, .compact .t1, .compact .t2 {{ flex-basis: 100%; text-align: center; }}
+.compact .guide {{ justify-content: center; margin-top: 0; }}
+.compact .g {{ font-size: 20px; padding: 4px 16px; }}
+.compact.ch .g {{ width: 64px; height: 64px; font-size: 26px; }}
+.compact .gs {{ font-size: 18px; min-height: 0; }}
+.compact .t1 {{ font-size: 20px; margin-top: 0; }} .compact .t2 {{ font-size: 15px; margin-top: -6px; }} .compact .t3 {{ display: none; }}
 """
 
 _JS = """
@@ -139,7 +151,7 @@ export default function (component) {
   const panel = parentElement.querySelector(".panel"), btn = parentElement.querySelector(".mic");
   const state = (window.__lnMic = window.__lnMic || {});
   state.run = null;                      // set below; the Space handler always calls the latest one
-  if (data.theme) panel.classList.add(data.theme);
+  if (data.theme) data.theme.split(" ").forEach((c) => c && panel.classList.add(c));       // "sky", "sky compact"
 
   const toWav = (buf) => {
     const ch = buf.getChannelData(0), rate = buf.sampleRate;

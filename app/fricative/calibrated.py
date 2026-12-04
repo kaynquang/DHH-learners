@@ -47,8 +47,9 @@ NAME_OK = re.compile(r"[^\w \-]", re.UNICODE)
 
 
 def clean_name(raw: str) -> str:
-    """A profile name that is safe as a file name: letters, digits, spaces, _ and -, at most 30 characters ("" if nothing is left)."""
-    return " ".join(NAME_OK.sub("", raw).split())[:30]
+    """A profile name that is safe as a file name: letters, digits, spaces, _ and -, at most 30 characters ("" if nothing is left).
+    It does not start with "_": names like _children.json and _last.txt are the app's own files in the profiles folder."""
+    return " ".join(NAME_OK.sub("", raw).split()).lstrip("_ ")[:30]
 
 
 def _path(name: str) -> Path:
@@ -56,7 +57,7 @@ def _path(name: str) -> Path:
 
 
 def list_profiles() -> list[str]:
-    return sorted(p.stem for p in PROFILES_DIR.glob("*.json")) if PROFILES_DIR.exists() else []
+    return sorted(p.stem for p in PROFILES_DIR.glob("*.json") if not p.stem.startswith("_")) if PROFILES_DIR.exists() else []    # _children.json is not a child
 
 
 def create_profile(name: str) -> str | None:

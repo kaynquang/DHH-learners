@@ -176,7 +176,11 @@ CSS = f"""
 .hm-who b {{ font-size: {u(26)}; font-weight: 900; color: #F5C842; }}
 .hm-nexttxt {{ position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: {u(15)}; font-weight: 700; color: #1B2440; pointer-events: none;
   white-space: nowrap; font-family: 'Nunito', 'Noto Sans TC', system-ui, sans-serif; }}
-@media (min-width: 861px) {{ .hm-stage > :not(.hm-hot):not(.hm-pick):not(.hm-live) {{ display: none !important; }} }}          /* on a computer: only the picture, its live pieces and tap areas */
+.hm-restart {{ position: absolute; left: {u(104)}; top: {u(541)}; width: {u(160)}; height: {u(22)}; z-index: 9; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  border: 2px solid #1B2440; border-radius: 999px; background: rgba(255,255,255,.94); color: #1B2440; text-decoration: none; font-size: {u(11.5)}; font-weight: 800; white-space: nowrap; box-shadow: 0 {u(2)} 0 rgba(27,36,64,.25); }}
+.hm-restart:hover {{ background: #fff; transform: translateY({u(-1)}); }} .hm-restart:focus-visible {{ outline: 3px solid #2F6FE4; outline-offset: 2px; }}
+@media (max-width: 860px) {{ .hm-restart {{ position: static; width: auto; height: auto; padding: 10px 16px; font-size: 16px; margin: 6px auto; }} }}
+@media (min-width: 861px) {{ .hm-stage > :not(.hm-hot):not(.hm-pick):not(.hm-live):not(.hm-restart) {{ display: none !important; }} }}          /* on a computer: only the picture, its live pieces and tap areas */
 @media (max-width: 860px) {{
   .hm-hot, .hm-pick, .hm-live {{ display: none !important; }}
   .hm-bgfix {{ display: none; }} .block-container {{ padding: 12px 14px 0 !important; }} .hm-word, .hm-tag, .hm-mascot, .hm-foot {{ display: block; }} .hm {{ width: 100%; }} .hm-stage {{ aspect-ratio: auto; display: flex; flex-direction: column; gap: 14px; padding-bottom: 60px; }}
@@ -196,6 +200,22 @@ CSS = f"""
 """
 
 
+@st.dialog("Restart from the beginning 從頭開始")
+def _restart_dialog(child: str) -> None:
+    """Restart: this child's stars are cleared and the sounds close again (the voice numbers and boy/girl stay). Same action as the button on Sound Check."""
+    from .sound_check import _restart_play
+    have = stars.total(child)
+    st.markdown(f"### {child}")
+    st.write(f"Play again from the first sound? The {have} star(s) of this child will be cleared; the Sound Check numbers stay.")
+    st.write(f"要讓這位學生從第一個聲音重新開始嗎？{have} 顆星星會被清除；聲音檢查的數據會保留。")
+    a, b = st.columns(2)
+    if a.button("Yes, restart 是，重新開始", type="primary", width="stretch", key="home_restart_yes"):
+        _restart_play(child)
+        st.rerun()
+    if b.button("No, keep 否，保留", width="stretch", key="home_restart_no"):
+        st.rerun()
+
+
 def render() -> None:
     st.html(f"<style>{CSS}</style>")
     names = list_profiles()
@@ -206,11 +226,14 @@ def render() -> None:
         del st.query_params["child"]
     child = last_profile()
     first_time = not child                                   # no child saved yet: the very first time the app is opened
+    if child and st.query_params.get("restart") == "1":      # the Restart button of the page: ask first (the parameter is removed now, so closing the box does not bring it back)
+        del st.query_params["restart"]
+        _restart_dialog(child)
     progress = stars.load(child)
     state = {w: stars.status(progress, w) for w in ORDER}
     best = {w: stars.best(progress, w) for w in ORDER}
     now = stars.frontier(progress)                           # the sound to do now: the first one with no star yet
-    is_open = {w: stars.unlocked(progress, w) or st.query_params.get("open") == "all" or first_time for w in ORDER}      # ?open=all: every sound open (for a teacher); with no child saved yet nothing can be earned, so nothing is locked
+    is_open = {w: stars.unlocked(progress, w) or children.is_admin(child) or st.query_params.get("open") == "all" or first_time for w in ORDER}      # ?open=all: every sound open (for a teacher); with no child saved yet nothing can be earned, so nothing is locked
     face = children.gender(child) or "boy"
     items = "".join(f'<a href="?page=home&child={quote(n)}" target="_self"{" class=on" if n == child else ""}>{"✓ " if n == child else ""}{escape(n)}</a>' for n in names)
     who = (f'<span class="av"><img src="/app/static/home_parts/{face}.png" alt=""></span><span>{escape(child)} ▾</span>' if child
@@ -266,7 +289,8 @@ def render() -> None:
             f'<div class="hm{" hm-first" if first_time else ""}{" hm-show-hot" if st.query_params.get("hot") == "1" else ""}"><div class="hm-stage">'
             f'<div class="hm-brand hm-live">{_brand_logo()}</div><div class="hm-word"><i>See</i>Sound</div><div class="hm-tag">See your sound<span>看見你的聲音</span></div>'
             f'{hero}{banner}<div class="hm-path">{_trail()}{nodes}</div>{quick}'
-            f'<div class="hm-foot">made for learners who are deaf or hard of hearing 為聽障學習者設計</div>{hot}</div></div>')
+            f'<div class="hm-foot">made for learners who are deaf or hard of hearing 為聽障學習者設計</div>{hot}'
+            + ('' if first_time else '<a class="hm-restart" href="?page=home&restart=1" target="_self" title="Restart from the beginning · 從頭開始">↻ Restart 重新開始</a>') + '</div></div>')
 
 
 # The tap areas on the two pictures, in the pictures' 1024 x 572 pixels: (x0, y0, x1, y1, where it goes, what it is). "NEXT" is filled in with the child's next word.

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SeeSound Project Overview</title>
+<meta name="doc-footer" content="SeeSound expert review | Project overview and user guide | Version 1.0, 3 December 2026">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { font-size: 10.5pt; }
+  table.legend td:first-child, table.legend th:first-child { width: 7%; text-align: center; }
+  table.legend td:nth-child(2), table.legend th:nth-child(2) { width: 27%; }
+  table.legend td { padding: 3px 6px; }
+  figure { break-inside: avoid; }
+  figure img { border: .75px solid #000; }
+  .words td, .words th { text-align: center; }
+  h2 { margin-top: 12px; break-after: avoid; }
+  h2 + ol, h2 + p { break-before: avoid; }
+  ol.steps li { margin-bottom: 3px; }
+</style></head>
+<body>
+<div class="inst">Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)<br>National Formosa University (NFU)</div>
+<div class="rule"></div>
+<h1>SeeSound: Project Overview and User Guide</h1>
+<div class="study">A prototype for visual pronunciation feedback for deaf and hard-of-hearing learners of English</div>
+<table class="meta"><tr><td>Prepared for the expert review session</td><td class="r">3 December 2026</td></tr></table>
+
+<h2>1. The research team</h2>
+<table>
+  <tr><th style="width:20%">Name</th><th>Affiliation</th><th style="width:20%">Role</th><th style="width:26%">Contact</th></tr>
+  <tr><td>Kiet Pham</td><td>Department of Foreign Languages, HUFLIT, Vietnam</td><td>Researcher and data manager</td><td>tuankiet.work.2909@gmail.com</td></tr>
+  <tr><td>Quang Nguyen</td><td>Department of Information Technology, HUFLIT, Vietnam</td><td>Researcher</td><td>nqm.brian@gmail.com</td></tr>
+  <tr><td>Prof. Hui-Kai Su</td><td>Department of Electrical Engineering, National Formosa University, Taiwan</td><td>Supervisor</td><td>hksu@nfu.edu.tw</td></tr>
+</table>
+
+<h2>2. Background and aim</h2>
+<p>Deaf and hard-of-hearing (DHH) learners may have limited access to auditory feedback when they practise English consonants: they cannot easily hear whether their own production was correct. Visual feedback can make aspects of speech production visible, but learners must understand what a display represents and how to respond to it. In addition, a learner and a teacher need different information: a learner needs a simple cue for what to do next, whereas a teacher needs to inspect the recording and the basis of an assessment.</p>
+<p>SeeSound is a web-based prototype that addresses these two needs with two connected applications: a <b>learner application</b> that guides practice with pictures, a camera lip mirror, live cues and a simple result, and a <b>teachers' application</b> that shows the recording, its spectrogram and the measurements behind each result. The aim of the current stage is to judge, with teachers and specialists, whether the prototype is suitable for teaching English pronunciation to DHH learners and what should be changed before it is tried with learners.</p>
+
+<h2>3. The program at a glance</h2>
+<p>SeeSound covers eight word-initial English consonants, practised in the following order:</p>
+<table class="words">
+  <tr><th>Lesson</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+  <tr><th>Word</th><td><i>she</i></td><td><i>see</i></td><td><i>fee</i></td><td><i>pea</i></td><td><i>bee</i></td><td><i>me</i></td><td><i>knee</i></td><td><i>cheat</i></td></tr>
+  <tr><th>Target sound</th><td>/ʃ/</td><td>/s/</td><td>/f/</td><td>/p/</td><td>/b/</td><td>/m/</td><td>/n/</td><td>/tʃ/</td></tr>
+</table>
+<ul>
+  <li><b>Learner application.</b> A home page with the eight sounds as a path, an optional Sound Check, one lesson per sound, an optional camera lip mirror (all sounds except /f/), and a page with the stars earned. All text is shown in English and Traditional Chinese.</li>
+  <li><b>Result after each try.</b> One of three levels, <i>Correct</i>, <i>Almost</i> or <i>Not yet</i>, with zero to three stars and a short tip. A sound is unlocked when the previous sound has at least two stars; this order and pass line are development choices, not a validated sequence.</li>
+  <li><b>How a try is assessed.</b> Recordings that are too quiet or too noisy are not scored. Otherwise, depending on the sound and the task: fricatives in words are analysed with the help of a speech recogniser; /p/, /b/, /m/, /n/ and /tʃ/ receive a goodness-of-pronunciation score from a phone recogniser; and the held /s/ and /ʃ/ practice in the lessons is judged by how long the hiss stays in the target zone.</li>
+  <li><b>Teachers' application (Teacher view).</b> Replays a recording and shows its spectrogram, the measurements, and the reason for the result.</li>
+</ul>
+
+<h2>4. How to use the learner application</h2>
+<ol class="steps">
+  <li>On the home page (Figure 1), choose the child's profile. The first time, open <b>Sound Check</b>: the program measures the room noise and the child's voice with a long “aaa”. The child does not need to say the target sound for this.</li>
+  <li>Press <b>Continue</b>, or tap an open sound on the path, to start a lesson.</li>
+  <li>In the lesson (Figure 2), look at the word card and watch the mouth guide. If desired, switch on the <b>Lip mirror</b> (Figure 3); the browser asks for permission to use the camera.</li>
+  <li>Tap the <b>record button</b> and say the word. For /s/ and /ʃ/, the live display shows the hiss while the child speaks. The recording stops by itself.</li>
+  <li>Read the result (Figure 4). Press <b>Record again</b> to try once more, or move to the next sound when it is open.</li>
+</ol>
+
+<figure>
+  <img src="screens/home.jpg" alt="Home page of the learner application with numbered parts">
+  <figcaption><b>Figure 1.</b> Home page of the learner application (test profile “Demo”).</figcaption>
+</figure>
+<table class="legend">
+  <tr><th>No.</th><th>Part</th><th>Function</th></tr>
+  <tr><td>1</td><td>Profile and stars</td><td>The child who is practising, and the total number of stars. Tap the name to choose another child or add one.</td></tr>
+  <tr><td>2</td><td>Teachers button</td><td>Opens the teachers' application in a new browser tab.</td></tr>
+  <tr><td>3</td><td>Path of sounds</td><td>The eight sounds in lesson order. An open sound can be tapped to start its lesson; the stars under a sound show its best result.</td></tr>
+  <tr><td>4</td><td>Continue</td><td>Opens the sound to practise now; the line below names it.</td></tr>
+  <tr><td>5</td><td>Sound Check</td><td>Measures the room noise and the child's voice with a long “aaa”. Recommended the first time.</td></tr>
+  <tr><td>6</td><td>My Stars</td><td>Shows the stars earned for every sound.</td></tr>
+  <tr><td>7</td><td>Restart</td><td>Starts again from the beginning; the program asks for confirmation first.</td></tr>
+</table>
+
+<figure>
+  <img src="screens/lesson.jpg" alt="Lesson page for she with numbered parts">
+  <figcaption><b>Figure 2.</b> Lesson page for <i>she</i> (/ʃ/) with the lip mirror switched off.</figcaption>
+</figure>
+<table class="legend">
+  <tr><th>No.</th><th>Part</th><th>Function</th></tr>
+  <tr><td>1</td><td>Home and stars</td><td>Returns to the home page; shows the total number of stars.</td></tr>
+  <tr><td>2</td><td>Progress</td><td>The position of this word among the eight words.</td></tr>
+  <tr><td>3</td><td>Sound buttons</td><td>Move to another sound, or to the previous or next one with the arrows. A sound that is not yet open cannot be pressed.</td></tr>
+  <tr><td>4</td><td>Sound check</td><td>Opens the Sound Check.</td></tr>
+  <tr><td>5</td><td>Lip mirror and Privacy</td><td>Switches the camera lip mirror on or off (Figure 3). <i>Privacy</i> explains how the camera is used.</td></tr>
+  <tr><td>6</td><td>Live view</td><td>Chooses what is shown while speaking. For /s/ and /ʃ/: a moving dot, a game, a sound picture, or nothing.</td></tr>
+  <tr><td>7</td><td>Record button</td><td>Tap and say the word. The recording stops by itself.</td></tr>
+  <tr><td>8</td><td>Live display</td><td>In the “Dot” view, the dot follows the hiss while the child speaks. The aim is to keep it in the green zone (the /ʃ/ zone for this word; the /s/ zone is at the top).</td></tr>
+  <tr><td>9</td><td>Word card</td><td>The word, its meaning in Chinese, the target sound, a picture for the sound and a picture for the meaning.</td></tr>
+  <tr><td>10</td><td>Mouth guide</td><td>An illustration of how the sound is made, played as a sequence of steps. The controls pause the sequence, show one step, or change the speed; the tips are listed below.</td></tr>
+</table>
+
+<figure>
+  <img src="screens/mirror.jpg" alt="Lesson page with the lip mirror switched on, numbered parts">
+  <figcaption><b>Figure 3.</b> The same lesson with the lip mirror switched on. A test camera without a face was used for this picture, so the mirror reports “I cannot see your face”.</figcaption>
+</figure>
+<table class="legend">
+  <tr><th>No.</th><th>Part</th><th>Function</th></tr>
+  <tr><td>1</td><td>Lip mirror switch</td><td>Switched on. Switching it off stops the camera.</td></tr>
+  <tr><td>2</td><td>Word</td><td>The word, its meaning and the target sound in short form.</td></tr>
+  <tr><td>3</td><td>Live view</td><td>As in Figure 2.</td></tr>
+  <tr><td>4</td><td>Recorder</td><td>A shorter version of the record button and live display.</td></tr>
+  <tr><td>5</td><td>Mouth guide</td><td>A shorter version of the mouth guide, so that the guide and the mirror can be seen together.</td></tr>
+  <tr><td>6</td><td>Mirror</td><td>Shows a drawing of the child's mouth made from the camera. The camera picture itself is not shown, saved or sent.</td></tr>
+  <tr><td>7</td><td>Steps</td><td>The steps of the sound (here: get ready, hiss, open into a smile), marked as the child completes them.</td></tr>
+  <tr><td>8</td><td>Snake</td><td>Grows while the child hisses and reaches the flag when the child opens into a smile.</td></tr>
+  <tr><td>9</td><td>Buttons</td><td><i>Restart</i> starts the steps again; <i>Record and mirror together</i> records the word while the mirror runs.</td></tr>
+</table>
+
+<figure style="width:62%;margin-left:auto;margin-right:auto">
+  <img src="screens/result.jpg" alt="Result after a try, numbered parts">
+  <figcaption><b>Figure 4.</b> Result after a try. A synthetic test sound was used, so the result is “Not yet”.</figcaption>
+</figure>
+<table class="legend">
+  <tr><th>No.</th><th>Part</th><th>Function</th></tr>
+  <tr><td>1</td><td>Result</td><td>One of three levels (Correct, Almost, Not yet) with a short message.</td></tr>
+  <tr><td>2</td><td>Stars</td><td>Zero to three stars for this try.</td></tr>
+  <tr><td>3</td><td>Tip and measurement</td><td>What to do next and, for held /s/ and /ʃ/, how long the hiss lasted and how long it stayed in the green zone.</td></tr>
+  <tr><td>4</td><td>Record again</td><td>Returns to the record button for another try.</td></tr>
+</table>
+
+<h2>5. How to use the teachers' application (Teacher view)</h2>
+<ol class="steps">
+  <li>Open the Teacher view and choose the <b>target sound</b>.</li>
+  <li>Under <b>Input</b>, choose <i>Record</i> and say a word into the microphone (recording stops after 3 seconds), <i>Upload</i> a sound file, or <i>Learner app</i> to open the latest try saved from a lesson (only when saving is switched on).</li>
+  <li>Listen to the recording, read the spectrogram, and compare the result with the numbers behind it.</li>
+</ol>
+<p>In this session the recordings are made with <i>Record</i>; saving of learner recordings is switched off.</p>
+
+<figure style="width:60%;margin-left:auto;margin-right:auto">
+  <img src="screens/teacher.jpg" alt="Teacher view with numbered parts">
+  <figcaption><b>Figure 5.</b> Teacher view showing the try from Figure 4 (input “Learner app”; the side bar and page menu are cropped). The synthetic test sound was not scored because the recogniser heard no consonant, so no section of the spectrogram is shaded.</figcaption>
+</figure>
+<table class="legend">
+  <tr><th>No.</th><th>Part</th><th>Function</th></tr>
+  <tr><td>1</td><td>Save switch</td><td>Keeps the latest try of each word from the learner application, for the teacher to review. To be used only when the parents have agreed; off by default.</td></tr>
+  <tr><td>2</td><td>Target sound</td><td>The sound the learner is meant to produce.</td></tr>
+  <tr><td>3</td><td>Voice size</td><td>Adjusts the measurement to the size of the speaker's voice, taken from the Sound Check (1.0 = the adult settings).</td></tr>
+  <tr><td>4</td><td>Input</td><td><i>Record</i> (3-second word), <i>Upload</i> (a sound file) or <i>Learner app</i> (a saved try).</td></tr>
+  <tr><td>5</td><td>Child and saved try</td><td>Chooses the child; shows the voice measurements, the time of the saved try, and a button to delete it.</td></tr>
+  <tr><td>6</td><td>Recording</td><td>The waveform and a player to listen to the recording.</td></tr>
+  <tr><td>7</td><td>Spectrogram</td><td>Time from left to right, frequency from bottom to top, darker = louder. The dashed line is the /s/–/ʃ/ boundary for this voice; when a consonant is found, the measured section is shaded. The level of the sound is shown below. See the separate reference sheet.</td></tr>
+  <tr><td>8</td><td>What the child saw</td><td>The result, stars and tip as shown in the learner application.</td></tr>
+  <tr><td>9</td><td>Numbers behind the verdict</td><td>The measurements used for the result, or the reason why the try was not scored.</td></tr>
+  <tr><td>10</td><td>Live guide</td><td>For held /s/ and /ʃ/ in the lessons: how long the hiss lasted, how long it stayed in the green zone, and whether the smile followed. The lesson result comes from these numbers, so it can differ from the word result in No. 9.</td></tr>
+  <tr><td>11</td><td>Recording quality</td><td>How much louder the voice was than the room, the recording level, and whether the recording was good enough to score.</td></tr>
+</table>
+
+<h2>6. Current status and limitations</h2>
+<ul>
+  <li>SeeSound is a prototype. No DHH learner has used it yet, and learning effects have not been measured.</li>
+  <li>The scoring thresholds were set mainly on one adult voice, so the program can be wrong.</li>
+  <li>On annotated learner speech (L2-ARCTIC), the current /s/ and /ʃ/ scoring reduced wrong “Not yet” results on correct productions from 45% and 43% to 8% and 3%, while still detecting 100% and 88% of the annotated substitutions. The scoring of <i>pea, bee, me, knee</i> and <i>cheat</i> has not yet been compared with independent raters.</li>
+  <li>The camera sees only the lips; it cannot see the tongue, the airflow or voicing.</li>
+  <li>The lesson order and the star rules are program rules, not a validated sequence.</li>
+  <li>The Chinese texts have not yet been reviewed by a native-speaking educator.</li>
+  <li>By default, the learner application does not keep the child's voice. Only with the parents' agreement and saving switched on does it keep the latest try of each word for the teacher. Camera pictures are never stored or sent.</li>
+</ul>
+
+<h2>7. Purpose of the expert review</h2>
+<p>The session asks teachers and specialists to try both applications and to judge (A) their suitability for teaching English to DHH learners, (B) the accuracy and clarity of the content, (C) whether the feedback is understandable for learners, (D) the usefulness of the Teacher view, and (E) whether the spectrogram can be read after a short introduction. The questionnaire, the rating sheet and the open questions are provided separately. Your comments will be used to revise the prototype before it is tried with learners.</p>
+</body></html>

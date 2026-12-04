@@ -23,7 +23,7 @@ $appDir = Join-Path $root "app"
 
 if ($Test) {
     Set-Location $root
-    & $python -m pytest app\tests\test_learner_lessons.py app\tests\test_gop.py app\tests\test_stops.py app\tests\test_noise.py app\tests\test_stars.py app\tests\test_spectro.py app\tests\test_vtl.py app\tests\test_f_bars.py app\tests\test_f_meter.py app\tests\test_f_rumble.py app\tests\test_affricate_check.py -q -p no:cacheprovider --rootdir app
+    & $python -m pytest app\tests\test_learner_lessons.py app\tests\test_gop.py app\tests\test_stops.py app\tests\test_noise.py app\tests\test_stars.py app\tests\test_spectro.py app\tests\test_vtl.py app\tests\test_f_bars.py app\tests\test_f_meter.py app\tests\test_f_rumble.py app\tests\test_affricate_check.py app\tests\test_kept_audio.py -q -p no:cacheprovider --rootdir app
     exit $LASTEXITCODE
 }
 

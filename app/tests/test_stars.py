@@ -47,6 +47,20 @@ def test_the_pass_line_is_crossed_once():
     assert not stars.passed_now(2, 3) and not stars.passed_now(0, 1) and not stars.passed_now(3, 3)
 
 
+def test_starting_over_clears_only_the_stars(tmp_path, monkeypatch):
+    from learner import children
+    monkeypatch.setattr(stars, "PROFILES_DIR", tmp_path)
+    monkeypatch.setattr(children, "_FILE", tmp_path / "_children.json")
+    children.set_gender("kid", "girl")
+    for w in ("she", "see"):
+        stars.record("kid", w, 3)
+    assert stars.total("kid") == 6 and stars.unlocked(stars.load("kid"), "fee")
+    stars.forget("kid")                                           # what the "play again from the start" button does to the progress
+    assert stars.total("kid") == 0 and stars.frontier(stars.load("kid")) == "she"
+    assert not stars.unlocked(stars.load("kid"), "see")           # the sounds are closed again
+    assert children.gender("kid") == "girl"                       # boy or girl is not touched
+
+
 def test_boy_or_girl_is_kept(tmp_path, monkeypatch):
     from learner import children
     monkeypatch.setattr(children, "_FILE", tmp_path / "_children.json")
@@ -56,3 +70,21 @@ def test_boy_or_girl_is_kept(tmp_path, monkeypatch):
     assert children.gender("Mia") == "girl"
     children.forget("Mia")
     assert children.gender("Mia") is None
+
+
+def test_app_files_are_not_listed_as_children(tmp_path, monkeypatch):
+    from fricative import calibrated
+    monkeypatch.setattr(calibrated, "PROFILES_DIR", tmp_path)
+    (tmp_path / "_children.json").write_text("{}", encoding="utf-8")          # boy/girl and the admin mark (learner/children.py), not a child
+    calibrated.create_profile("Mia")
+    assert calibrated.list_profiles() == ["Mia"]
+    assert calibrated.create_profile("_children") == "children"               # a new name cannot start with "_" (those are the app's own files)
+
+
+def test_admin_profile_is_marked_by_hand(tmp_path, monkeypatch):
+    from learner import children
+    monkeypatch.setattr(children, "_FILE", tmp_path / "_children.json")
+    (tmp_path / "_children.json").write_text('{"admin KT": {"gender": "boy", "admin": true}, "Mia": {"gender": "girl"}}', encoding="utf-8")
+    assert children.is_admin("admin KT") and not children.is_admin("Mia") and not children.is_admin(None)
+    children.set_gender("admin KT", "girl")                       # changing boy/girl keeps the admin mark
+    assert children.is_admin("admin KT")

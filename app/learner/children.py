@@ -31,6 +31,11 @@ def set_gender(name: str, value: str) -> None:
     _FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def is_admin(name: str | None) -> bool:
+    """An admin profile (the researcher's own): every sound is open to it, whatever its stars. Set by hand in profiles/_children.json ("admin": true), not from any screen."""
+    return bool(name) and bool(_load().get(clean_name(name), {}).get("admin"))
+
+
 def forget(name: str) -> None:
     data = _load()
     if data.pop(clean_name(name), None) is not None:

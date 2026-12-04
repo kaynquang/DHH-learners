@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Quy trình buổi đánh giá chuyên gia</title>
+<meta name="doc-footer" content="SeeSound expert review | Quy trình buổi đánh giá (tài liệu nội bộ) | Phiên bản 1.0, 02/12/2026">
+<link rel="stylesheet" href="style.css">
+<style> body { font-size: 10.5pt; } </style></head>
+<body>
+<div class="inst">Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)<br>National Formosa University (NFU)</div>
+<div class="rule"></div>
+<h1>Quy trình buổi đánh giá chuyên gia</h1>
+<div class="study">Tài liệu nội bộ dành cho người điều phối. Phần “Lời thoại” được đọc nguyên văn bằng tiếng Anh; phần còn lại là hướng dẫn.</div>
+<table class="meta"><tr><td>Hình thức: gặp trực tiếp, có ghi hình</td><td class="r">Thời lượng dự kiến: 60–70 phút</td></tr></table>
+
+<h2>Nguyên tắc chung</h2>
+<ol>
+  <li>Mọi chuyên gia nghe cùng một lời thoại, làm cùng các nhiệm vụ, theo cùng một thứ tự.</li>
+  <li>Người điều phối không bênh vực ứng dụng và không giải thích trước khi chuyên gia tự thử; chỉ quan sát và ghi chép. Khi chuyên gia hỏi “Is that right?”, hỏi lại “What do you think?”.</li>
+  <li>Phiếu đánh giá (Part B) được điền trước phần trao đổi, để điểm số không bị ảnh hưởng bởi cuộc nói chuyện.</li>
+</ol>
+
+<h2>Lịch trình</h2>
+<table>
+  <tr><th style="width:8%" class="c">Bước</th><th>Nội dung</th><th style="width:12%" class="c">Thời gian</th><th style="width:30%">Tài liệu</th></tr>
+  <tr><td class="c">1</td><td>Chào hỏi, ký phiếu đồng ý</td><td class="c">5 phút</td><td>Consent form (2 bản)</td></tr>
+  <tr><td class="c">2</td><td>Questionnaire, Part A</td><td class="c">3 phút</td><td>Questionnaire</td></tr>
+  <tr><td class="c">3</td><td>Trình diễn app học sinh</td><td class="c">5 phút</td><td>Laptop, cổng 8502</td></tr>
+  <tr><td class="c">4</td><td>Chuyên gia tự dùng app học sinh (L1–L4)</td><td class="c">15 phút</td><td>Phiếu quan sát</td></tr>
+  <tr><td class="c">5</td><td>Giới thiệu spectrogram</td><td class="c">2 phút</td><td>Reference sheet</td></tr>
+  <tr><td class="c">6</td><td>Teacher view (T1–T3)</td><td class="c">12 phút</td><td>Laptop, cổng 8501; phiếu quan sát</td></tr>
+  <tr><td class="c">7</td><td>Rating sheet, Part B</td><td class="c">10 phút</td><td>Rating sheet</td></tr>
+  <tr><td class="c">8</td><td>Câu hỏi mở, Part C</td><td class="c">10 phút</td><td>Questionnaire</td></tr>
+  <tr><td class="c">9</td><td>Kết thúc</td><td class="c">2 phút</td><td></td></tr>
+</table>
+
+<h2>Chuẩn bị trước buổi gặp</h2>
+<ul class="check">
+  <li>In consent form (2 bản), questionnaire (Part A và C), rating sheet (Part B), reference sheet về spectrogram, phiếu quan sát (trang cuối tài liệu này). Mang bút.</li>
+  <li>Sạc đầy laptop. Chạy <code>start_apps.ps1</code>; mở app học sinh (cổng 8502) và trang Teacher view của app Dev (cổng 8501) trong hai tab. Đóng các trang Log, Rate và Camera log vì có dữ liệu riêng tư.</li>
+  <li>Trong Teacher view, tắt công tắc “Save the learner app's recordings” để giọng của chuyên gia không được lưu.</li>
+  <li>App học sinh dùng hồ sơ admin KT để mở được mọi bài. Thử micro và camera một lần (bài <i>she</i>, bật Lip mirror).</li>
+  <li>Chuẩn bị thiết bị ghi hình (điện thoại, hoặc ghi màn hình bằng <code>Win+Alt+R</code>, chỉ ghi cửa sổ trình duyệt) và thử tiếng trước.</li>
+  <li>Ghi sẵn mã chuyên gia (ví dụ E1) lên mọi phiếu. Chỉ consent form có tên thật.</li>
+</ul>
+
+<h2>Bước 1. Chào hỏi và ký phiếu đồng ý (5 phút)</h2>
+<p class="say">Thank you very much for meeting me. I am Kiet Pham from HUFLIT, working with Prof. Hui-Kai Su at National Formosa University. We are developing SeeSound, a prototype that helps deaf and hard-of-hearing learners practise English consonants by seeing their speech. Today I would like your expert opinion on whether it is suitable for teaching English to DHH learners, and what we should change. We are evaluating the program, not you, so critical comments are especially useful.</p>
+<p>Đưa consent form cho chuyên gia đọc và trả lời các câu hỏi. Hai bên cùng ký 2 bản; chuyên gia giữ 1 bản. Nếu chuyên gia đồng ý ghi hình, bật ghi và nói:</p>
+<p class="say">The recording has now started. For the record, could you confirm that you agree to take part and to be recorded?</p>
+<p class="say">Two points before we begin. This is a prototype, and no DHH learner has used it yet. Its scoring thresholds were set mainly on one adult voice, so it can make mistakes. Please tell me whenever something looks wrong to you.</p>
+
+<h2>Bước 2. Questionnaire, Part A (3 phút)</h2>
+<p class="say">Could you first complete Part A, a few questions about your background?</p>
+
+<h2>Bước 3. Trình diễn app học sinh (5 phút)</h2>
+<p>Người điều phối thao tác theo thứ tự: trang chủ, Sound Check, bài <i>she</i>, một lần đọc, kết quả. Lời thoại giống nhau cho mọi chuyên gia.</p>
+<p class="say">This is the learner app. The home page shows the eight sounds as a path; a sound is unlocked when the previous one has two stars. Sound Check measures the room noise and the child's voice with a long “aaa”; the child does not need to say the target sound for this. In a lesson, the child sees the word, a mouth picture with steps, a record button with a live display, and, for seven of the sounds, a lip mirror that uses the camera. After speaking, the child sees one of three results, Correct, Almost or Not yet, with one to three stars and a short tip. All text is shown in English and Traditional Chinese.</p>
+
+<h2>Bước 4. Chuyên gia tự dùng app học sinh (15 phút)</h2>
+<p class="say">Now please try it yourself as if you were a learner. While you work, please think aloud: tell me what you are looking at, what you expect to happen, and anything that is unclear. I will mostly stay quiet and take notes.</p>
+<table>
+  <tr><th style="width:9%">Nhiệm vụ</th><th>Bài và cách làm</th><th style="width:36%">Nội dung quan sát (ghi vào phiếu quan sát)</th></tr>
+  <tr><td>L1</td><td><i>she</i>: chế độ Live view “Dot”; giữ tiếng /ʃ/ rồi cười sang “ee”. Sau đó bật Lip mirror và làm lại.</td><td>Chuyên gia có hiểu chấm tròn và vùng xanh không? Có theo dõi được gương môi và hướng dẫn cùng lúc không?</td></tr>
+  <tr><td>L2</td><td><i>me</i>: Lip mirror và Coach; ngậm môi ngân “mmm” rồi cười.</td><td>Chuyên gia có hiểu các bước của Coach không?</td></tr>
+  <tr><td>L3</td><td><i>cheat</i>: cảnh đoàn tàu (tiếng bật, tiếng xì, giọng).</td><td>Chuyên gia có hiểu đoàn tàu phản ứng với yếu tố nào không?</td></tr>
+  <tr><td>L4</td><td><i>pea</i> (nếu còn thời gian): không có hình trực tiếp khi nói, chỉ có kết quả.</td><td>Chuyên gia có cho rằng thiếu phản hồi không?</td></tr>
+</table>
+<p class="small">Câu gợi mở trung lập khi chuyên gia im lặng: “What are you looking at now?”, “What do you expect to happen?”, “What would a child do here?”. Không gợi ý câu trả lời.</p>
+
+<h2>Bước 5. Giới thiệu spectrogram (2 phút)</h2>
+<p>Đưa reference sheet về spectrogram và đọc nguyên văn lời thoại sau:</p>
+<p class="say">The teachers' screen shows a spectrogram. Time runs from left to right. The vertical axis shows how high the sound is. Darker means louder. A hiss appears as a grey cloud before the vowel: for /s/ the cloud is high, and for /ʃ/ it is lower. The vowel appears as horizontal stripes. The shaded section is what the program measured, and the dashed line is the /s/–/ʃ/ boundary for this voice.</p>
+
+<h2>Bước 6. Teacher view trong app Dev (12 phút)</h2>
+<p>Người điều phối thao tác Teacher view (Input = Record, ghi 3 giây); chuyên gia nói vào micro. Không giải thích trước; để chuyên gia tự đọc màn hình.</p>
+<table>
+  <tr><th style="width:9%">Nhiệm vụ</th><th>Cách làm</th><th style="width:44%">Câu hỏi</th></tr>
+  <tr><td>T1</td><td>Target sound /ʃ/; chuyên gia nói “she” bình thường.</td><td><span class="say" style="display:block;margin:0">Can you tell me why the program gave this result?</span></td></tr>
+  <tr><td>T2</td><td>Vẫn /ʃ/; chuyên gia cố ý nói “see”.</td><td><span class="say" style="display:block;margin:0">Please point to the hiss. Is it above or below the dashed line? Based on this screen, what would you tell the learner?</span><span class="small">Kiểm tra mức hiểu spectrogram: ghi Đúng/Sai vào phiếu quan sát.</span></td></tr>
+  <tr><td>T3</td><td>Target /b/; chuyên gia nói “bee”. Chỉ vào biểu đồ “How likely each sound is, over time”.</td><td><span class="say" style="display:block;margin:0">This chart shows which sound the recogniser detected over time. Would this be useful to a teacher?</span></td></tr>
+</table>
+<div class="note"><b>Lưu ý.</b> Teacher view chấm một từ ngắn ghi trong 3 giây. Trong bài học, <i>she</i> và <i>see</i> được chấm theo thời gian giữ tiếng xì, vì vậy kết quả ở hai nơi có thể khác nhau. Chỉ giải thích điều này khi chuyên gia hỏi.</div>
+
+<h2>Bước 7. Rating sheet, Part B (10 phút)</h2>
+<p class="say">Before we discuss, could you please complete the rating sheet? There are no right or wrong answers. If you cannot judge a statement, please circle N/A.</p>
+
+<h2>Bước 8. Câu hỏi mở, Part C (10 phút)</h2>
+<p>Hỏi lần lượt C1 đến C7; chuyên gia có thể viết hoặc trả lời miệng. Ghi nguyên văn những câu có thể trích dẫn, kèm thời điểm trong bản ghi.</p>
+<p class="say">What should we keep as it is? What should we change first? What is missing for DHH learners? Could anything confuse a child or be unsuitable? On the teachers' screen, what would you like to see more of or less of? If you read Traditional Chinese, are the Chinese texts natural for children?</p>
+
+<h2>Bước 9. Kết thúc (2 phút)</h2>
+<p class="say">Thank you very much. Your comments will help us improve SeeSound before we try it with learners. Would you like to receive a short summary of the results? And would you prefer to be named in the acknowledgements or to remain anonymous?</p>
+<p>Dừng ghi hình.</p>
+
+<h2>Xử lý sự cố</h2>
+<table>
+  <tr><th style="width:34%">Sự cố</th><th>Cách xử lý</th></tr>
+  <tr><td>Micro không nhận, hoặc bản ghi bị từ chối (quá nhỏ, quá ồn)</td><td>Ngồi gần micro hơn (10–15 cm). Nếu vẫn lỗi, người điều phối đọc thay và chuyên gia quan sát. Ghi lại sự cố.</td></tr>
+  <tr><td>Camera không mở</td><td>Bỏ qua Lip mirror, ghi lại sự cố, tiếp tục.</td></tr>
+  <tr><td>Teacher view báo “No scoring is available”</td><td>Bộ nhận dạng chưa tải; dùng /ʃ/ hoặc /f/ thay cho /b/.</td></tr>
+  <tr><td>Thiếu thời gian</td><td>Bỏ L4 và T3. Không bỏ rating sheet và câu hỏi mở.</td></tr>
+</table>
+
+<h2>Sau buổi gặp</h2>
+<ul class="check">
+  <li>Chép file ghi hình vào nơi lưu trữ có mật khẩu và xóa khỏi điện thoại. Không gửi qua email hoặc ứng dụng nhắn tin.</li>
+  <li>Cất consent form riêng, tách khỏi các phiếu và bản ghi (consent form là tài liệu duy nhất có tên thật).</li>
+  <li>Hoàn thành phiếu quan sát trong ngày. Nhập điểm Part B vào bảng tính, mỗi chuyên gia một dòng.</li>
+</ul>
+
+<div class="pb"></div>
+<div class="inst">Ho Chi Minh City University of Foreign Languages – Information Technology (HUFLIT)<br>National Formosa University (NFU)</div>
+<div class="rule"></div>
+<h1>Observation Sheet</h1>
+<div class="study">Completed by the researcher during the session</div>
+<table class="meta"><tr><td>Participant code: E______</td><td class="r">Date: ______________</td></tr></table>
+<table>
+  <tr><th style="width:17%">Task</th><th style="width:37%">Completion</th><th>Notes (difficulties, quotations)</th></tr>
+  <tr><td>L1 <i>she</i>, lip mirror</td><td>☐ unaided &nbsp;☐ with help &nbsp;☐ not done</td><td style="height:62px"></td></tr>
+  <tr><td>L2 <i>me</i>, coach</td><td>☐ unaided &nbsp;☐ with help &nbsp;☐ not done</td><td style="height:62px"></td></tr>
+  <tr><td>L3 <i>cheat</i>, train</td><td>☐ unaided &nbsp;☐ with help &nbsp;☐ not done</td><td style="height:62px"></td></tr>
+  <tr><td>L4 <i>pea</i></td><td>☐ unaided &nbsp;☐ with help &nbsp;☐ not done</td><td style="height:52px"></td></tr>
+  <tr><td>T1 Teacher view, “she”</td><td>Explained the result:<br>☐ yes &nbsp;☐ partly &nbsp;☐ no</td><td style="height:52px"></td></tr>
+  <tr><td>T2 “see” said for /ʃ/</td><td>Located the hiss: ☐ yes &nbsp;☐ no<br>Position relative to the line:<br>☐ correct &nbsp;☐ incorrect</td><td style="height:62px"></td></tr>
+  <tr><td>T3 “bee”, chart</td><td>Judged it useful:<br>☐ yes &nbsp;☐ partly &nbsp;☐ no</td><td style="height:52px"></td></tr>
+</table>
+<p><b>Technical problems</b> (microphone, camera, scoring): <span class="fill w"></span></p>
+<p><b>Session length:</b> ______ min &nbsp;&nbsp;&nbsp; <b>Recording:</b> ☐ video and audio &nbsp;☐ audio only &nbsp;☐ notes only</p>
+<p><b>Quotations</b> (verbatim, with time stamp in the recording):</p>
+<div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>
+</body></html>

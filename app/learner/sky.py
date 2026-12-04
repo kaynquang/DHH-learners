@@ -94,13 +94,42 @@ CSS = f"""
 .ln-cap {{ color: #4A5877 !important; }}
 .ln-meaning {{ font-size: 24px; margin-top: 4px; }}
 
-.st-key-mouth {{ {CARD} padding: 24px !important; min-height: 354px; box-shadow: 0 14px 34px rgba(70,120,200,.13); border: 1.5px solid rgba(255,255,255,.95) !important; }}
+.st-key-mouth {{ {CARD} padding: 24px !important; min-height: 0; box-shadow: 0 14px 34px rgba(70,120,200,.13); border: 1.5px solid rgba(255,255,255,.95) !important; }}
 .ln-checks li {{ background: rgba(255,255,255,.9); border-color: #D8E4F7; border-radius: 18px; }}
 
 [data-baseweb="select"] > div {{ background: rgba(255,255,255,.92) !important; border-color: rgba(255,255,255,.95) !important; border-radius: 999px !important; }}
-.st-key-lipbar {{ {CARD} padding: 14px 24px !important; gap: 28px; flex-wrap: wrap; border: 1.5px solid rgba(255,255,255,.95) !important; }}
-.st-key-lipbar label p {{ font-size: 18px; }}
-.st-key-lipbar label > div:first-of-type {{ background-color: #C9D4E8 !important; }}
-.st-key-lipbar label:has(input:checked) > div:first-of-type {{ background-color: #2F6FE4 !important; }}
+.st-key-lipbar {{ background: linear-gradient(180deg, #5C97F2, #2F6FE4); border: 2px solid #1B2440 !important; border-radius: 22px; padding: 12px 20px !important; gap: 12px 14px; flex-wrap: wrap;
+  box-shadow: 0 5px 0 #1B3E8F, 0 14px 30px rgba(47,111,228,.3); margin-bottom: 12px; }}
+.st-key-lipbar label p {{ font-size: 24px; font-weight: 900; color: #fff !important; }}
+.st-key-lipbar label > div:first-of-type {{ background-color: rgba(255,255,255,.55) !important; transform: scale(1.35); transform-origin: left center; margin-right: 10px; }}
+.st-key-lipbar label:has(input:checked) > div:first-of-type {{ background-color: #1FA45B !important; }}
+.st-key-lipbar button {{ background: rgba(255,255,255,.92); border-color: #fff; color: #1B2440; font-weight: 800; border-radius: 999px; }}
+.st-key-lipbar [data-testid="stWidgetLabel"] p {{ color: #fff !important; }}
+/* mirror on: the left column holds a short recorder above a short mouth guide; neither stretches to the column's height */
+.st-key-toprow [data-testid="stLayoutWrapper"]:has(> .st-key-rec_compact), .st-key-toprow [data-testid="stLayoutWrapper"]:has(> .st-key-guide_compact) {{ flex: 0 0 auto !important; }}
+.st-key-rec_compact [class*="st-key-mic_"], .st-key-rec_compact [class*="st-key-mic_"] > div, .st-key-rec_compact [data-testid="stBidiComponentIsolated"],
+.st-key-rec_compact [data-testid="stBidiComponentIsolated"] > div, .st-key-rec_compact [data-testid="stBidiComponentIsolated"] > div > div {{ height: auto !important; flex: 0 0 auto !important; }}
+.st-key-guide_compact .st-key-mouth {{ padding: 14px !important; gap: 8px; }}
+.st-key-guide_compact .st-key-mouth [data-testid="stBidiComponentIsolated"], .st-key-guide_compact .st-key-mouth [data-testid="stCustomComponentV1"] {{ max-width: 100% !important; }}
+.ln-chip {{ background: rgba(255,255,255,.92); border: 2px solid #1B2440; border-radius: 999px; padding: 6px 16px; font-size: 18px; font-weight: 800; color: #1B2440; white-space: nowrap; }}
+.ln-chip b {{ font-size: 22px; color: #2F6FE4; }}
+/* the mirror is on: the recorder and the mirror side by side, a little smaller, so that the lesson fits one screen without scrolling */
+.st-key-toprow [data-testid="stColumn"] {{ zoom: .7; }}
+.block-container:has(.st-key-toprow) .st-key-lipbar [class*="st-key-live_mode"] [data-testid="stWidgetLabel"] {{ display: none; }}
+.block-container:has(.st-key-toprow) {{ padding-top: 10px !important; padding-bottom: 0 !important; }}
+.block-container:has(.st-key-toprow) [data-testid="stVerticalBlock"] {{ gap: 8px; }}
+.block-container:has(.st-key-toprow) .ln-top {{ margin-bottom: 0; }}
+.block-container:has(.st-key-toprow) .st-key-liverow {{ margin: 0; }}
+.block-container:has(.st-key-toprow) .st-key-lipbar {{ padding: 8px 20px !important; margin-bottom: 0; }}
+.block-container:has(.st-key-toprow) .st-key-lipbar label p {{ font-size: 20px; }}
+.st-key-lipbar {{ align-items: center; }}
+.st-key-toprow .ln-checks {{ display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; }}
+.st-key-toprow .ln-checks li {{ padding: 6px 8px; }}
+.st-key-toprow .ln-mouth img, .st-key-toprow .st-key-mouth img {{ max-height: 300px; width: auto; max-width: 100%; margin: 0 auto; }}
+.st-key-toprow .st-key-mouth [data-testid="stCustomComponentV1"], .st-key-toprow .st-key-mouth [data-testid="stBidiComponentIsolated"], .st-key-toprow .st-key-mouth [data-testid="stElementContainer"]:has(iframe) {{ max-width: 48%; margin-left: auto; margin-right: auto; }}
+.st-key-word_side .ln-wordcard {{ min-height: 0; padding: 14px 16px; gap: 6px 10px; grid-template-columns: auto 1fr auto; grid-template-areas: "a w b"; align-items: center; }}
+.st-key-word_side .ln-word {{ font-size: min(84px, 22cqw); }} .st-key-word_side .ln-word[data-n="3"], .st-key-word_side .ln-word[data-n="4"], .st-key-word_side .ln-word[data-n="5"] {{ font-size: min(64px, 17cqw); }}
+.st-key-word_side .ln-circle {{ width: 64px; height: 64px; }} .st-key-word_side .ln-cap {{ font-size: 11px; }} .st-key-word_side .ln-meaning {{ font-size: 18px; margin-top: 0; }}
+.st-key-word_side .ln-sound {{ margin-top: 6px; padding: 4px 14px; font-size: 14px; }}
 .st-key-lipbar [data-testid="stCaptionContainer"] {{ padding-left: 0; font-size: 12px; }}
 """
